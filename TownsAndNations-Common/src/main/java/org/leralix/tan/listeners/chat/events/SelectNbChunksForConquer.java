@@ -36,7 +36,16 @@ public class SelectNbChunksForConquer extends ChatListenerEvent {
             return false;
         }
 
+        // não dá para exigir mais chunks do que o inimigo tem: a meta ficaria impossível e a guerra travaria
+        var enemy = war.getTerritory(warRole.opposite());
         int maxAmountOfChunkToCapture = Constants.getNbChunkToCaptureMax();
+        if (enemy != null) {
+            maxAmountOfChunkToCapture = Math.min(maxAmountOfChunkToCapture, enemy.getNumberOfClaimedChunk());
+        }
+        if (amount < 1) {
+            TanChatUtils.message(player, Lang.SYNTAX_ERROR_AMOUNT.translate(playerData));
+            return false;
+        }
         if (amount > maxAmountOfChunkToCapture) {
             TanChatUtils.message(playerData, Lang.VALUE_EXCEED_MAXIMUM_ERROR.get(Integer.toString(maxAmountOfChunkToCapture)));
             return false;

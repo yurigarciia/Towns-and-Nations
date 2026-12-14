@@ -42,7 +42,8 @@ public class ConquerWarGoal extends WarGoal implements TanCaptureChunkWargoal {
     public void applyWarGoal(Territory winner, Territory loser) {
         if (winner == null || loser == null)
             return;
-        winner.addAvailableClaims(loser.getID(), numberOfChunks);
+        // goals created before the cap existed may ask for more chunks than the loser owns
+        winner.addAvailableClaims(loser.getID(), Math.min(numberOfChunks, loser.getNumberOfClaimedChunk()));
     }
 
     @Override
